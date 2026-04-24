@@ -1,0 +1,41 @@
+// 🔷 SECTION: Breakpoints (Medidas Exactas según Prompt)
+$bp-mobile:  767px;
+$bp-tablet:  1023px;
+$bp-desktop: 1024px;
+$bp-wide:    1440px;
+
+@mixin mobile  { @media (max-width: #{$bp-mobile})  { @content; } }
+@mixin tablet  { @media (max-width: #{$bp-tablet})  { @content; } }
+@mixin desktop { @media (min-width: #{$bp-desktop}) { @content; } }
+@mixin wide    { @media (min-width: #{$bp-wide})    { @content; } }
+
+// 🔷 SECTION: Efectos Futuristas
+@mixin glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@mixin glow-border($color: var(--border-glow)) {
+  border-color: $color !important;
+  box-shadow: 0 0 12px rgba($color, 0.3),
+              inset 0 0 12px rgba($color, 0.05) !important;
+}
+
+@mixin sidebar-transition {
+  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              margin-left 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              left 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// 🔷 SECTION: Animación de Pulso (para alertas/notificaciones)
+@mixin pulse-glow($color: var(--primary)) {
+  animation: pulse-animation 2s infinite;
+  @keyframes pulse-animation {
+    0% { box-shadow: 0 0 0 0px rgba($color, 0.4); }
+    100% { box-shadow: 0 0 0 10px rgba($color, 0); }
+  }
+}
